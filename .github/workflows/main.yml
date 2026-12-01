@@ -1,9 +1,11 @@
+
 name: Build Debug APK
+
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -14,7 +16,7 @@ jobs:
 
       - name: Unzip Project
         run: |
-          unzip -o "bondhu-ai-android-studio (1).zip" -d project
+          unzip -o "Bondhu-AI-Assistant-Full-Source.zip" -d project
           ls -R project/android-studio-project
 
       - name: Set up JDK 17
@@ -31,7 +33,6 @@ jobs:
       - name: Create local.properties
         run: |
           echo "sdk.dir=$ANDROID_HOME" > project/android-studio-project/local.properties
-          cat project/android-studio-project/local.properties
 
       - name: Build Debug APK
         run: |
